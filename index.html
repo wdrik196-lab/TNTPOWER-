@@ -1,44 +1,169 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TNTPower - Official Token</title>
-    <link rel="stylesheet" href="style.css"> <!-- اگر میخوای استایل خارجی اضافه کنی -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>توکن TNTPOWER</title>
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --accent:#0b5ed7;
+      --muted:#6b7280;
+    }
+    body{
+      margin:0;
+      font-family: "Vazirmatn", "Tahoma", sans-serif;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+    }
+    .container{
+      max-width:760px;
+      margin:36px auto;
+      padding:20px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:0 6px 20px rgba(15,23,42,0.08);
+      padding:22px;
+    }
+    header{
+      text-align:center;
+      margin-bottom:16px;
+    }
+    h1{
+      margin:0 0 10px 0;
+      font-size:28px;
+      letter-spacing:0.6px;
+    }
+    .logo{
+      display:block;
+      margin:0 auto 14px auto;
+      max-width:240px;
+      width:70%;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(11,94,215,0.12);
+    }
+    .info{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+      margin-top:8px;
+    }
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px;
+      border-radius:8px;
+      background:linear-gradient(180deg, rgba(0,0,0,0.01), transparent);
+      border:1px solid rgba(15,23,42,0.04);
+    }
+    .label{ color:var(--muted); font-size:14px; }
+    .value{ font-weight:600; font-size:15px; direction:ltr; text-align:left; }
+    .small{ font-size:13px; color:var(--muted); margin-top:6px; }
+    .actions{ display:flex; gap:8px; align-items:center; }
+    .btn{
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:8px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn.ghost{ background:transparent; color:var(--accent); border:1px solid rgba(11,94,215,0.12); }
+    .hint{ font-size:13px; color:var(--muted); text-align:center; margin-top:10px; }
+    @media (min-width:640px){
+      .info{ grid-template-columns: 1fr 1fr; }
+      .logo{ max-width:280px; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>TNTPower (TNR) — A Utility Token on TON Blockchain</h1>
-    </header>
+  <div class="container">
+    <div class="card" role="main" aria-labelledby="main-title">
+      <header>
+        <h1 id="main-title">توکن TNTPOWER</h1>
+        <!-- عکس شما -->
+        <img class="logo" src="https://s34.picofile.com/file/8488023342/file_000000000bc87230837f0ea65ca6b075.png" alt="لوگوی توکن TNTPOWER" />
+      </header>
 
-    <section>
-        <h2>Token Information</h2>
-        <ul>
-            <li><strong>Symbol:</strong> TNR</li>
-            <li><strong>Decimals:</strong> 9</li>
-            <li><strong>Total Supply:</strong> 2,000,000,000 TNR</li>
-            <li><strong>Contract Address:</strong> 0:27ac25ff7f4792a2917e44bd893cec2b47a0a89cec265faf85f91f3bbb11ce69</li>
-            <li><strong>Mintable:</strong> No</li>
-        </ul>
-    </section>
+      <section class="info" aria-label="اطلاعات توکن">
+        <div class="row">
+          <div>
+            <div class="label">نام توکن</div>
+            <div class="value" id="token-name">TNTPOWER</div>
+          </div>
+          <div>
+            <div class="label">نماد</div>
+            <div class="value" id="token-symbol">TNT</div>
+          </div>
+        </div>
 
-    <section>
-        <h2>About the Project</h2>
-        <p>TNTPower offers transparency, fair distribution, and a decentralized ecosystem, focusing on long-term growth within the TON network.</p>
-    </section>
+        <div class="row">
+          <div style="flex:1;">
+            <div class="label">آدرس توکن</div>
+            <div class="value" id="token-address">0x0000000000000000000000000000000000000000</div>
+            <div class="small">این آدرس قابل کپی کردن است.</div>
+          </div>
+          <div class="actions" style="margin-left:12px;">
+            <button class="btn" id="copy-btn" type="button" aria-label="کپی آدرس">کپی آدرس</button>
+            <button class="btn ghost" id="edit-btn" type="button" aria-label="ویرایش">ویرایش</button>
+          </div>
+        </div>
 
-    <section>
-        <h2>Links</h2>
-        <ul>
-            <li><a href="https://t.me/tntpower" target="_blank">Telegram</a></li>
-            <li><a href="https://x.com/tntpower" target="_blank">Twitter (X)</a></li>
-            <li><a href="https://tntpower.io" target="_blank">Website</a></li>
-            <li><a href="mailto:info@tntpower.io">Email</a></li>
-        </ul>
-    </section>
+        <div class="row">
+          <div>
+            <div class="label">رقم اعشار</div>
+            <div class="value" id="token-decimals">18</div>
+          </div>
+          <div>
+            <div class="label">مقدار توکن</div>
+            <div class="value" id="token-amount">0</div>
+          </div>
+        </div>
+      </section>
 
-    <footer>
-        <p><strong>Disclaimer:</strong> This is the official TNTPower token page. Always verify the contract address to avoid scams.</p>
-    </footer>
+      <p class="hint">برای تغییر مقادیر دکمهٔ «ویرایش» را بزنید یا مقادیر داخل HTML را مستقیم ویرایش کنید.</p>
+    </div>
+  </div>
+
+  <script>
+    // رفتار ساده: کپی آدرس و ویرایش سریع (بدون ذخیره دائمی)
+    const copyBtn = document.getElementById('copy-btn');
+    const editBtn = document.getElementById('edit-btn');
+
+    copyBtn.addEventListener('click', async () => {
+      const addr = document.getElementById('token-address').textContent.trim();
+      try{
+        await navigator.clipboard.writeText(addr);
+        copyBtn.textContent = 'کپی شد ✓';
+        setTimeout(()=> copyBtn.textContent = 'کپی آدرس', 1400);
+      }catch(e){
+        alert('کپی نشد — لطفاً دستی کپی کنید:\n' + addr);
+      }
+    });
+
+    editBtn.addEventListener('click', () => {
+      // تبدیل مقادیر به prompt برای ویرایش سریع
+      const name = prompt('نام توکن را وارد کنید:', document.getElementById('token-name').textContent);
+      if(name !== null) document.getElementById('token-name').textContent = name;
+
+      const symbol = prompt('نماد توکن را وارد کنید:', document.getElementById('token-symbol').textContent);
+      if(symbol !== null) document.getElementById('token-symbol').textContent = symbol;
+
+      const addr = prompt('آدرس توکن را وارد کنید:', document.getElementById('token-address').textContent);
+      if(addr !== null) document.getElementById('token-address').textContent = addr;
+
+      const decimals = prompt('رقم اعشار (مثلاً 18):', document.getElementById('token-decimals').textContent);
+      if(decimals !== null) document.getElementById('token-decimals').textContent = decimals;
+
+      const amount = prompt('مقدار توکن را وارد کنید:', document.getElementById('token-amount').textContent);
+      if(amount !== null) document.getElementById('token-amount').textContent = amount;
+    });
+  </script>
 </body>
 </html>
